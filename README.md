@@ -10,9 +10,10 @@ The source of truth is `public/cv.pdf`. It is rasterized to PNGs in `public/cv/`
 cp ~/path/to/new-cv.pdf public/cv.pdf
 pnpm cv:render
 git add public/ && git commit -m "Update CV" && git push
+pnpm run deploy
 ```
 
-Vercel just serves static files, no build-time PDF processing.
+The site is a static export (`out/`), no build-time PDF processing.
 
 ## Local dev
 
@@ -20,6 +21,14 @@ Vercel just serves static files, no build-time PDF processing.
 pnpm install
 pnpm dev
 ```
+
+## Deploy
+
+```bash
+pnpm run deploy
+```
+
+Builds the static export and uploads `out/` to the Cloudflare Pages project `tomca-cv` (Direct Upload). Needs `CLOUDFLARE_API_TOKEN` (and `CLOUDFLARE_ACCOUNT_ID`) in the environment.
 
 ## Requirements
 
@@ -31,7 +40,7 @@ brew install poppler
 
 ## Stack
 
-Next.js 16, React 19, Tailwind 4, pdftoppm.
+Next.js 16 (static export), React 19, Tailwind 4, pdftoppm, Cloudflare Pages.
 
 ## License
 

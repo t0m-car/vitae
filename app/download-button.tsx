@@ -1,13 +1,8 @@
-"use client";
-
-import { track } from "@vercel/analytics";
-
 export function DownloadButton({ href }: { href: string }) {
   return (
     <a
       href={href}
       download="Tom-Cardoen-CV.pdf"
-      onClick={() => track("cv_download")}
       className="fixed top-4 right-4 z-10 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow-lg transition hover:bg-neutral-700"
     >
       <svg
