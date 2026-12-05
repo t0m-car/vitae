@@ -6,7 +6,6 @@
     "cv:render": "node scripts/generate-cv-images.mjs",
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "next start",
     "deploy": "next build && npx --yes wrangler@4.162.0 pages deploy out --project-name tomca-cv --branch main",
     "lint": "next lint"
   },
